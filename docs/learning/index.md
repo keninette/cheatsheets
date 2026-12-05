@@ -34,3 +34,6 @@
 
 ## 🌳Cypress
 - [Cypress course notes](cypress.md)
+
+## 🤖 Claude Code
+- [Claude Code cheatsheet](claude-code.md)
