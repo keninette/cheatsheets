@@ -1,0 +1,957 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/img/logo.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Claude code - kbj's cheatsheets</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata:300,300i,400,400i,700,700i%7CInconsolata:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inconsolata";--md-code-font:"Inconsolata"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/cheatsheets.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="yellow">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#claude-code" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="kbj&#39;s cheatsheets" class="md-header__button md-logo" aria-label="kbj's cheatsheets" data-md-component="logo">
+      
+  <img src="../assets/img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kbj's cheatsheets
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Claude code
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  🏡 Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  🧑‍🎓 Learning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../watch/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ⚔️ Watch
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tips/index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  🤓 Tips
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="kbj&#39;s cheatsheets" class="md-nav__button md-logo" aria-label="kbj's cheatsheets" data-md-component="logo">
+      
+  <img src="../assets/img/logo.png" alt="logo">
+
+    </a>
+    kbj's cheatsheets
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🏡 Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧑‍🎓 Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watch/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⚔️ Watch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tips/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🤓 Tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#claudemd-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📜 CLAUDE.md files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Memory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧠 Memory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memory-or-claudemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory or CLAUDE.md?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚️ Sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Skills
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Skills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#skill-hook-or-subagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill, hook or subagent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🪝 Hooks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🪝 Hooks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sources_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚️ Sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subagents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤖 Subagents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🤖 Subagents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-to-use-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to use one
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Plan mode
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🗺️ Plan mode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sources_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚️ Sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worktrees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🌳 Worktrees
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🌳 Worktrees">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-uses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common uses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practices-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practices &amp; traps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multi-step-tasks-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🪜 Multi-step tasks &amp; context
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">ai</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">claude</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">claude code</span>
+      
+    
+  </nav>
+
+
+
+<p><a href="../index.html">🏡 Home</a> &gt; <a href="index.html">Learning</a> &gt; 🤖 Claude Code</p>
+<h1 id="claude-code">🤖 Claude Code</h1>
+<h2 id="claudemd-files">📜 CLAUDE.md files</h2>
+<p>Instructions Claude reads at the start of every session.</p>
+<ul>
+<li><code>~/.claude/CLAUDE.md</code>: <strong>user-level</strong>, for all your projects (e.g. "correct my English").</li>
+<li><code>&lt;project&gt;/CLAUDE.md</code>: <strong>project-level</strong>, committed, shared with the team (rules, structure, workflow).</li>
+<li>A <strong>nested</strong> <code>CLAUDE.md</code> in a sub-folder holds rules that only matter there.</li>
+<li>Keep it short and <strong>made of rules</strong>. The steps of a task go in a skill, and skills <strong>point to</strong> CLAUDE.md sections instead of copying them, so a rule lives in one place.</li>
+<li><strong>Memory vs CLAUDE.md</strong>: memory holds facts about <em>you</em> and how you like to work (feedback, preferences); CLAUDE.md holds the <em>project's</em> rules.</li>
+</ul>
+<h2 id="memory">🧠 Memory</h2>
+<p>Plain Markdown files on <strong>your computer</strong>, that Claude writes and reads with its normal file tools. Nothing is "learned": what isn't in a file is forgotten.</p>
+<ul>
+<li><strong>Where</strong>: <code>~/.claude/projects/&lt;project path&gt;/memory/</code>, e.g. <code>~/.claude/projects/d--workspace-my-app/memory/</code>. One folder <strong>per project folder</strong>: a memory saved in one project doesn't exist in another.</li>
+<li><strong>How it's remembered</strong>:</li>
+<li><code>MEMORY.md</code> is the <strong>index</strong>, one line per memory. It's loaded into the context at the start of <strong>every session</strong> of that project.</li>
+<li>Each memory is its own file (one fact), read <strong>only when it seems relevant</strong> to the task.</li>
+<li><strong>What goes in it</strong>: things the code and git can't tell: who you are, your feedback on how Claude should work (with the <em>why</em>), ongoing decisions, links to external resources.</li>
+<li><strong>What doesn't</strong>: the project's rules (→ CLAUDE.md), code structure, past fixes (→ git), anything only useful in the current conversation.</li>
+<li>Say "<strong>remember that…</strong>" to save one, "<strong>forget…</strong>" to remove one. They're plain files: you can read, edit or delete them yourself.</li>
+<li><strong>A preference for all your projects</strong> goes in <code>~/.claude/CLAUDE.md</code>, not in memory, since memory is per project.</li>
+<li><code>autoMemoryEnabled: false</code> in settings turns it off for a project.</li>
+</ul>
+<h3 id="memory-or-claudemd">Memory or CLAUDE.md?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Memory</th>
+<th>CLAUDE.md</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written by</td>
+<td>Claude, when you ask (or when it learns something useful)</td>
+<td>You (or Claude, when asked)</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>One project folder, only you</td>
+<td>Project (shared in git) or user (all projects)</td>
+</tr>
+<tr>
+<td>Loaded</td>
+<td>Index at start, files when relevant</td>
+<td>Whole file, at every start</td>
+</tr>
+<tr>
+<td>Holds</td>
+<td>Facts about you and your work</td>
+<td>Rules</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources">📚️ Sources</h3>
+<ul>
+<li><a href="https://code.claude.com/docs/en/memory">Memory</a></li>
+</ul>
+<h2 id="skills">🛠️ Skills</h2>
+<p>A skill is the steps of a task, written once, run the same way every time.</p>
+<ul>
+<li>One folder per skill: <code>.claude/skills/&lt;name&gt;/SKILL.md</code>, with a front matter:
+  <div class="language-md highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>---
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>name: pr
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gu">description: Review the branch, fix what it finds, then push and open the pull request. Use it when I ask to push or to open a pull request.</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gu">---</span>
+</span></code></pre></div></li>
+<li>Claude runs it when you type <code>/&lt;name&gt;</code>, <strong>or by itself</strong> when your request matches its <code>description</code>: write the description as "what it does + when to use it".</li>
+<li>A skill can call <strong>other skills</strong> (your own, or built-in ones like <code>/code-review</code>), but <strong>not CLI commands</strong> (<code>/clear</code>, <code>/compact</code>, <code>/config</code>): only you can type those.</li>
+<li>Some built-in skills are <strong>user-only</strong> (e.g. <code>/ship</code>, <code>/steward</code>): a skill can't start them.</li>
+</ul>
+<h3 id="skill-hook-or-subagent">Skill, hook or subagent?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Triggered by</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skill</strong></td>
+<td>You (or your request)</td>
+<td>A task you repeat with the same steps</td>
+</tr>
+<tr>
+<td><strong>Hook</strong></td>
+<td>A technical event (tool call, stop, session start)</td>
+<td>Something that must happen every time, without asking</td>
+</tr>
+<tr>
+<td><strong>Subagent</strong></td>
+<td>Claude, when asked</td>
+<td>A big self-contained job where you only need the result</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hooks">🪝 Hooks</h2>
+<p>Shell commands run by Claude Code on an <strong>event</strong>, configured in <code>settings.json</code>.</p>
+<ul>
+<li>An "intention" (<em>"when I tell you to push"</em>) is not an event: use a skill.</li>
+<li>A hook <strong>can't</strong> run <code>/clear</code>, and <strong>can't change the permission mode</strong> (it can only read it).</li>
+<li><strong>Stop hook</strong>: runs when Claude finishes answering, e.g. run the CI checks and send the failures back to Claude.</li>
+<li><strong>SessionStart</strong> hook: its matcher <code>clear</code> fires after a <code>/clear</code>.</li>
+</ul>
+<h3 id="sources_1">📚️ Sources</h3>
+<ul>
+<li><a href="https://code.claude.com/docs/en/hooks">Hooks reference</a></li>
+</ul>
+<h2 id="subagents">🤖 Subagents</h2>
+<p>A separate Claude with its <strong>own empty context</strong>: it gets a task, works alone, and sends back <strong>one final report</strong>.</p>
+<ul>
+<li>The report is a message in the conversation: <strong><code>/clear</code> loses it</strong>. Ask the subagent to write its findings to a file (e.g. <code>.claude/reports/&lt;topic&gt;.md</code>, ignored by git) to keep them.</li>
+<li>Can run <strong>in the background</strong> while you keep working. Don't <code>/clear</code> before it finishes.</li>
+<li><strong>Custom subagents</strong>: <code>.claude/agents/&lt;name&gt;.md</code> (e.g. a <code>rules-reviewer</code> that checks changes against CLAUDE.md). The definition stays; each run starts fresh.</li>
+<li><strong>Fresh agent vs fork</strong>: a fresh agent starts cold and needs the full context in its prompt; a <strong>fork</strong> inherits the whole conversation.</li>
+<li>A subagent doesn't "learn": what makes later sessions faster is <strong>what gets written down</strong>.</li>
+</ul>
+<h3 id="when-to-use-one">When to use one</h3>
+<ul>
+<li>✅ Large searches where you only need the conclusion.</li>
+<li>✅ Fresh eyes: a review by someone who didn't write the code.</li>
+<li>✅ Independent tasks in parallel.</li>
+<li>❌ Small tasks: it rediscovers what the main session already knows.</li>
+<li>❌ Work that needs your feedback halfway: it can't ask you questions.</li>
+<li>❌ When you'll need the details afterwards anyway.</li>
+</ul>
+<h2 id="plan-mode">🗺️ Plan mode</h2>
+<p>Claude can only <strong>read and propose a plan</strong> until you approve it.</p>
+<ul>
+<li><code>Shift+Tab</code> cycles through the modes.</li>
+<li>Make it the default with <code>permissions.defaultMode</code> in a settings file:
+  <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"defaultMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plan"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div></li>
+<li>Settings files and their scope:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Scope</th>
+<th>In git</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.claude/settings.json</code></td>
+<td>All your projects</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>.claude/settings.json</code></td>
+<td>The project, for the team</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>.claude/settings.local.json</code></td>
+<td>The project, only for you</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>defaultMode</code> applies when a <strong>session starts</strong>; whether <code>/clear</code> resets the mode is not documented (check the mode under the prompt).</li>
+<li>A skill can end by switching back to plan mode (e.g. the last step of <code>/pr</code>).</li>
+<li><code>showClearContextOnPlanAccept: true</code> adds a "clear context" choice when you approve a plan: the implementation starts from the plan alone.</li>
+</ul>
+<h3 id="sources_2">📚️ Sources</h3>
+<ul>
+<li><a href="https://code.claude.com/docs/en/permission-modes">Permission modes</a></li>
+</ul>
+<h2 id="worktrees">🌳 Worktrees</h2>
+<p>Several working folders for <strong>one repository</strong>, each on <strong>its own branch</strong>, sharing the same history.</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../my-repo-forms<span class="w"> </span>-b<span class="w"> </span>feat/12-forms<span class="w"> </span>main<span class="w">  </span><span class="c1"># new folder + branch</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>worktree<span class="w"> </span>list
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>worktree<span class="w"> </span>remove<span class="w"> </span>../my-repo-forms
+</span></code></pre></div>
+<p><code>claude --worktree</code> creates one for you (and removes it if nothing changed).</p>
+<h3 id="common-uses">Common uses</h3>
+<ul>
+<li>Two Claude sessions in parallel, one per worktree: they never edit the same files.</li>
+<li>An urgent fix from <code>main</code> in the middle of a feature, without <code>git stash</code>.</li>
+<li>Reviewing or testing a pull request without leaving your branch.</li>
+<li>A long test run or migration in one folder while coding in the other.</li>
+</ul>
+<h3 id="best-practices-traps">Best practices &amp; traps</h3>
+<ul>
+<li><strong>One branch per worktree</strong>: git refuses the same branch twice.</li>
+<li><code>npm install</code> in each worktree (sharing <code>node_modules</code> breaks if dependencies differ).</li>
+<li><strong>Untracked files aren't copied</strong>: copy <code>.env.local</code> &amp; co. yourself.</li>
+<li><strong>A local database is shared</strong> by all worktrees: don't run migrations from two branches at once.</li>
+<li>One <strong>port</strong> per dev server (<code>npm run dev -- -p 3001</code>).</li>
+<li>Keep them <strong>short-lived</strong>: one task, push, <code>git worktree remove</code>.</li>
+</ul>
+<h2 id="multi-step-tasks-context">🪜 Multi-step tasks &amp; context</h2>
+<ul>
+<li>No special mode: Claude acts, looks at the result, decides the next step. You choose <strong>how</strong> it runs: main conversation, plan mode, a skill, a subagent, a worktree (they combine).</li>
+<li><strong>Stop at decision points</strong>: Claude asks where you have to choose; the steps in between can run alone.</li>
+<li><strong>Write down what must outlast the context</strong>: plans, findings, decisions → files, CLAUDE.md, memory.</li>
+<li><strong>Check along the way</strong> (e.g. a Stop hook running the checks), not only at the end.</li>
+<li><strong>Undo</strong> with checkpoints: <code>Esc</code> <code>Esc</code> or <code>/rewind</code> brings back the code and the conversation.</li>
+<li><strong><code>/clear</code> between unrelated tasks</strong>, never in the middle of one. Clearing can't be automated (a branch change isn't always a new task).</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["header.autohide", "search.suggest", "search.highlight", "search.share", "navigation.tracking", "navigation.tabs", "navigation.path", "navigation.top", "navigation.sections", "navigation.expand"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
